@@ -799,11 +799,14 @@
       countUp($("stVisitors"), total, "visitor");
       const last = Math.min(total, Math.max(n28 || 0, (st && st.last28) || 0));
       if (last) { $("st28Box").hidden = false; countUp($("st28"), last, "visitor"); }
-      const list = (st && Array.isArray(st.countries) ? st.countries : []).filter((c) => c && c.code && c.count > 0);
+      const ARAB = new Set(["SA","AE","KW","QA","BH","OM","YE","IQ","SY","JO","LB","PS","EG","SD","LY","TN","DZ","MA","MR","SO","DJ","KM"]);
+      const arabOnly = !!site.statsArabOnly; // v45: لوحة الزوار تعرض الدول العربية فقط (النسب بين العرب)
+      const list = (st && Array.isArray(st.countries) ? st.countries : []).filter((c) => c && c.code && c.count > 0 && (!arabOnly || ARAB.has(String(c.code).toUpperCase())));
+      if (arabOnly) { const sub = document.querySelector("#stCountryBox .st-sub"); if (sub) sub.hidden = true; }
       if (!list.length) return;
       let names; try { names = new Intl.DisplayNames(["ar"], { type: "region" }); } catch (e) {}
       const sum = list.reduce((a, c) => a + c.count, 0);
-      $("stCountries").textContent = en(list.length); $("stCountries").nextElementSibling.textContent = plural(list.length, "country"); $("stCountriesChip").hidden = false;
+      $("stCountries").textContent = en(list.length); $("stCountries").nextElementSibling.textContent = plural(list.length, "country") + (arabOnly ? " عربية" : ""); $("stCountriesChip").hidden = false;
       const ul = $("stCountryList");
       list.sort((a, b) => b.count - a.count).slice(0, 6).forEach((c, i) => {
         const li = document.createElement("li");
