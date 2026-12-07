@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T09:44Z",
- "total": 425,
- "last28": 425,
+ "updated": "2026-12-07T17:22Z",
+ "total": 428,
+ "last28": 428,
  "countries": [
   {
    "code": "SA",
    "name": "Saudi Arabia",
-   "count": 351
+   "count": 353
   },
   {
    "code": "DZ",
@@ -86,6 +86,11 @@
   {
    "code": "ES",
    "name": "Spain",
+   "count": 1
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
    "count": 1
   },
   {
